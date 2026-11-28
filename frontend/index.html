@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI SQL Query Generator</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <!-- ================= TOP NAVIGATION ================= -->
+
+    <header class="topbar">
+
+        <!-- Brand -->
+        <div class="brand">
+
+            <div class="brand-icon">
+                ▰
+            </div>
+
+            <span>
+                AI SQL Query Generator
+            </span>
+
+        </div>
+
+
+        <!-- Navigation -->
+        <nav class="navigation">
+
+            <!-- Home -->
+            <a href="./index.html" class="nav-link active">
+                ⌂ <span>Home</span>
+            </a>
+
+            <!-- History -->
+            <a href="./history.html" class="nav-link">
+                ◷ <span>History</span>
+            </a>
+
+            <!-- Tables -->
+            <a href="./add-table.html" class="nav-link">
+                ▤ <span>Tables</span>
+            </a>
+
+            <!-- About -->
+            <a href="./about.html" class="nav-link">
+                ⓘ <span>About</span>
+            </a>
+
+        </nav>
+        <div class="header-right">
+
+            <div class="database-type">
+
+                ▱ SQLite 
+
+            </div>
+
+        </div>
+    </header>
+
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="container">
+
+
+        <!-- ================= HERO SECTION ================= -->
+
+        <section class="hero">
+
+            <!-- AI → Database -->
+
+            <div class="hero-flow">
+
+                <div class="hero-icon">
+                    <span>AI</span>
+                </div>
+
+                <div class="arrow">
+                    →
+                </div>
+
+                <div class="database-icon">
+                    <span>▰</span>
+                </div>
+
+            </div>
+
+
+            <!-- Hero Content -->
+
+            <div class="hero-content">
+
+                <h1>
+                    AI SQL Query Generator
+                </h1>
+
+                <p>
+                    Convert natural language into secure SQL queries using AI.
+                </p>
+
+
+                <!-- Process -->
+
+                <div class="process">
+
+                    <span>
+                        ▢ &nbsp; Natural Language
+                    </span>
+
+                    <b>
+                        →
+                    </b>
+
+                    <span>
+                        ✦ &nbsp; Gemini AI
+                    </span>
+
+                    <b>
+                        →
+                    </b>
+
+                    <span>
+                        &lt;/&gt; &nbsp; SQL
+                    </span>
+
+                    <b>
+                        →
+                    </b>
+
+                    <span>
+                        ▰ &nbsp; Database
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Security Information -->
+
+            <div class="hero-info">
+
+                <div class="shield">
+                    ♢
+                </div>
+
+                <div>
+
+                    <h3>
+                        Secure &amp; Reliable
+                    </h3>
+
+                    <p>
+                        Your data stays safe. Queries are generated using
+                        Gemini AI and executed only on your database.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= ASK QUESTION ================= -->
+
+        <section class="card question-card">
+
+            <!-- Card Title -->
+
+            <div class="card-title">
+
+                <div class="title-icon">
+                    ▢
+                </div>
+
+                <div>
+
+                    <h2>
+                        Ask Your Question
+                    </h2>
+
+                    <p>
+                        Enter your question in simple English.
+                        Gemini AI will generate and execute the SQL query.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Question Area -->
+
+            <div class="question-area">
+
+                <div class="question-icon">
+                    ▢
+                </div>
+
+                <textarea
+                    id="question"
+                    maxlength="500"
+                    placeholder="Example: Show all students who scored more than 80."
+                    rows="4"
+                ></textarea>
+
+                <span id="charCount" class="char-count">
+                    0/500
+                </span>
+
+            </div>
+
+
+
+            <!-- ================= EXAMPLE PROMPTS ================= -->
+
+            <div class="prompt-row">
+
+                <span class="prompt-label">
+                    Example prompts:
+                </span>
+
+
+                <button
+                    class="example-btn"
+                    data-question="Show all students"
+                >
+                    Show all students
+                </button>
+
+
+                <button
+                    class="example-btn"
+                    data-question="Get top 5 students by marks"
+                >
+                    Get top 5 students by marks
+                </button>
+
+
+                <button
+                    class="example-btn"
+                    data-question="Find students in CSE department"
+                >
+                    Find students in CSE department
+                </button>
+
+
+                <button
+                    class="example-btn"
+                    data-question="Show all courses"
+                >
+                    Show all courses
+                </button>
+
+            </div>
+
+
+
+            <!-- ================= ACTION BUTTONS ================= -->
+
+            <div class="action-row">
+
+                <button
+                    id="generateBtn"
+                    class="generate-button"
+                >
+                    ✦ &nbsp; Generate SQL
+                    <span>→</span>
+                </button>
+
+
+                <button
+                    id="clearBtn"
+                    class="clear-button"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+
+
+            <!-- Status -->
+
+            <p id="status" class="status"></p>
+
+        </section>
+
+
+
+        <!-- ================= GENERATED SQL ================= -->
+
+        <section class="card sql-card">
+
+            <!-- Section Heading -->
+
+            <div class="section-heading">
+
+                <div class="section-title">
+
+                    <div class="title-icon sql-icon">
+                        &lt;/&gt;
+                    </div>
+
+                    <h2>
+                        Generated SQL
+                    </h2>
+
+                </div>
+
+
+                <!-- SQL Actions -->
+
+                <div class="sql-actions">
+
+                    <button
+                        id="copyBtn"
+                        class="secondary-button"
+                    >
+                        ▣ &nbsp; Copy SQL
+                    </button>
+
+
+                    <button
+                        id="executeBtn"
+                        class="execute-button"
+                    >
+                        ▶ &nbsp; Execute Query
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SQL Output -->
+
+            <pre id="sqlOutput" class="sql-output">SQL query will appear here.</pre>
+
+        </section>
+
+
+
+        <!-- ================= QUERY SUCCESS STATUS ================= -->
+
+        <!-- Hidden initially.
+             JavaScript displays it after successful execution. -->
+
+        <div
+            id="querySummary"
+            class="query-summary"
+            style="display: none;"
+        >
+
+            <div class="summary-status">
+
+                <div class="success-icon">
+                    ✓
+                </div>
+
+                <div>
+
+                    <h3 id="successTitle">
+                        Query Executed Successfully
+                    </h3>
+
+                    <p id="successDescription">
+                        Your SQL query was executed successfully.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= RESULTS ================= -->
+
+        <section class="card">
+
+            <div class="section-heading">
+
+                <div class="section-title">
+
+                    <div class="title-icon sql-icon">
+                        ▤
+                    </div>
+
+                    <h2>
+                        Query Results
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="results"
+                class="results-container"
+            >
+
+                <p class="empty-message">
+                    Your query results will appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="./script.js"></script>
+
+</body>
+
+</html>

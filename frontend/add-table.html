@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add New Table | AI SQL Generator</title>
+
+    <link rel="stylesheet" href="table-style.css">
+
+</head>
+
+<body>
+    <!-- TOP NAVIGATION -->
+
+<nav class="top-navigation">
+
+    <a href="index.html" class="back-to-query">
+        ← Back to Query
+    </a>
+
+</nav>
+
+    <div class="container">
+
+        <!-- =========================================
+             PAGE HEADER
+        ========================================== -->
+
+        <header class="page-header">
+
+            <div class="header-content">
+
+                <div class="header-icon">
+                </div>
+
+                <div>
+
+                    <h1> Add New Table</h1>
+
+                    <p>
+                        Create your own database table,
+                        define columns, and insert data.
+                    </p>
+                    <br>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================================
+             TABLE DETAILS
+        ========================================== -->
+
+        <section class="form-section">
+
+            <div class="section-heading">
+
+                <span class="section-number"></span>
+
+                <div>
+
+                    <h2>Table Details</h2>
+
+                    <p>
+                        Enter a unique name for your table.
+                    
+                    </p>
+                    <br>
+
+                </div>
+
+            </div>
+
+
+            <label for="tableName">
+                Table Name
+            </label>
+
+            <input
+                type="text"
+                id="tableName"
+                placeholder="Example: employees"
+                autocomplete="off"
+                required
+            >
+
+            <small class="input-help">
+                Use letters, numbers, and underscores.
+            </small>
+
+        </section>
+
+
+        <!-- =========================================
+             DEFINE COLUMNS
+        ========================================== -->
+
+        <section class="form-section">
+
+            <div class="section-heading">
+
+                <span class="section-number"></span>
+
+                <div>
+
+                    <h2>Define Columns</h2>
+
+                    <p>
+                        Add the fields your table should contain.
+                    </p>
+                    <br>
+
+                </div>
+
+            </div>
+
+
+            <div id="columnsContainer">
+
+                <!-- Default Column -->
+
+                <div class="column-row">
+
+                    <input
+                        type="text"
+                        class="column-name"
+                        placeholder="Column name"
+                        required
+                    >
+
+                    <select class="column-type">
+
+                        <option value="TEXT">
+                            TEXT
+                        </option>
+
+                        <option value="INTEGER">
+                            INTEGER
+                        </option>
+
+                        <option value="REAL">
+                            REAL
+                        </option>
+
+                    </select>
+
+                    <button
+                        type="button"
+                        class="remove-column-button"
+                    >
+                        Remove
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="addColumnButton"
+                class="primary-button"
+            >
+                + Add Column
+            </button>
+
+        </section>
+
+
+        <!-- =========================================
+             INSERT ROWS
+        ========================================== -->
+
+        <section class="form-section">
+
+            <div class="section-heading">
+
+                <span class="section-number"></span>
+
+                <div>
+
+                    <h2>Insert Rows</h2>
+
+                    <p>
+                        Define your columns first, then
+                        add values to each row.
+                    </p>
+                    <br>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="addRowButton"
+                class="primary-button"
+            >
+                + Add Row
+            </button>
+
+
+            <div id="rowsContainer">
+
+                <!-- Dynamic rows appear here -->
+
+            </div>
+            <br>
+        </section>
+
+
+        <!-- =========================================
+             ACTIONS
+        ========================================== -->
+
+        <section class="form-section action-section">
+
+            <button
+                type="button"
+                id="createTableButton"
+                class="create-button"
+            >
+                🚀 Create Table
+            </button>
+
+
+            <button
+                type="button"
+                id="clearButton"
+                class="clear-button"
+            >
+                Clear Form
+            </button>
+
+        </section>
+
+
+        <!-- =========================================
+             RESULT
+        ========================================== -->
+
+        <section class="form-section">
+
+            <div class="section-heading">
+
+                <span class="section-number">✓</span>
+
+                <div>
+
+                    <h2>Result</h2>
+
+                    <p>
+                        Your table creation status will
+                        appear below.
+                    </p>
+                    <br>
+
+                </div>
+
+            </div>
+
+
+            <p id="resultMessage">
+                Ready to create your table.
+            </p>
+
+        </section>
+
+
+        <!-- =========================================
+             CREATED TABLES
+        ========================================== -->
+
+        <section class="form-section tables-section">
+
+            <div class="section-heading">
+
+                <span class="section-number"></span>
+
+                <div>
+
+                    <h2>Created Tables</h2>
+
+                </div>
+
+            </div>
+
+
+            <div id="tablesContainer">
+
+                <p class="loading">
+                    Loading tables...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             NAVIGATION
+        ========================================== -->
+
+        <div class="navigation-section">
+
+            <a
+                href="index.html"
+                class="back-link"
+            >
+                ← Back to Query Generator
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script src="add-table.js"></script>
+
+</body>
+
+</html>

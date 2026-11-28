@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Query History - AI SQL Query Generator</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <!-- ================= TOP NAVIGATION ================= -->
+
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                ▰
+            </div>
+
+            <span>
+                AI SQL Query Generator
+            </span>
+
+        </div>
+
+
+        <nav class="navigation">
+
+            <a href="./index.html" class="nav-link">
+                ⌂ <span>Home</span>
+            </a>
+
+            <a href="./history.html" class="nav-link active">
+                ◷ <span>History</span>
+            </a>
+
+            <a href="./about.html" class="nav-link">
+                ⓘ <span>About</span>
+            </a>
+
+        </nav>
+        <div class="header-right">
+
+            <div class="database-type">
+
+                ▱ SQLite 
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="page-container">
+
+
+        <!-- Page Heading -->
+
+        <section class="page-heading">
+
+            <div class="page-heading-icon">
+                ◷
+            </div>
+
+            <div>
+
+                <h1>
+                    Query History
+                </h1>
+
+                <p>
+                    View your previously generated SQL queries and their results.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= SEARCH ================= -->
+
+        <section class="history-toolbar">
+
+            <div class="history-search">
+
+                <span>
+                    ⌕
+                </span>
+
+                <input
+                    type="text"
+                    id="historySearch"
+                    placeholder="Search previous queries..."
+                >
+
+            </div>
+
+
+            <button
+                class="clear-history-button"
+                id="clearHistoryBtn"
+            >
+                Clear History
+            </button>
+
+        </section>
+
+
+
+        <!-- ================= HISTORY LIST ================= -->
+
+        <section
+            class="history-list"
+            id="historyList"
+        >
+
+            <!-- History records will be loaded here -->
+
+        </section>
+
+
+
+        <!-- ================= EMPTY MESSAGE ================= -->
+
+        <div
+            class="history-empty"
+            id="historyEmpty"
+            style="display: none;"
+        >
+
+            <div class="empty-history-icon">
+                ◷
+            </div>
+
+            <h3>
+                No Query History
+            </h3>
+
+            <p>
+                Your generated queries will appear here.
+            </p>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        const API_URL = "http://127.0.0.1:8000";
+
+
+        const historyList =
+            document.getElementById("historyList");
+
+        const historyEmpty =
+            document.getElementById("historyEmpty");
+
+        const searchInput =
+            document.getElementById("historySearch");
+
+        const clearHistoryBtn =
+            document.getElementById("clearHistoryBtn");
+
+
+
+        // =====================================================
+        // LOAD HISTORY FROM DATABASE
+        // =====================================================
+
+        async function loadHistory() {
+
+            try {
+
+                const response = await fetch(
+                    `${API_URL}/history`
+                );
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        `Server error: ${response.status}`
+                    );
+
+                }
+
+
+                const result = await response.json();
+
+
+                displayHistory(result.history);
+
+
+            } catch (error) {
+
+                console.error(
+                    "Error loading history:",
+                    error
+                );
+
+
+                historyList.innerHTML = `
+                    <div class="history-empty">
+                        <div class="empty-history-icon">!</div>
+
+                        <h3>
+                            Unable to Load History
+                        </h3>
+
+                        <p>
+                            Make sure the FastAPI server is running.
+                        </p>
+                    </div>
+                `;
+
+            }
+
+        }
+
+
+
+        // =====================================================
+        // DISPLAY HISTORY
+        // =====================================================
+
+        function displayHistory(history) {
+
+            historyList.innerHTML = "";
+
+
+            if (!history || history.length === 0) {
+
+                historyEmpty.style.display = "flex";
+
+                return;
+
+            }
+
+
+            historyEmpty.style.display = "none";
+
+
+            history.forEach(function (item) {
+
+                const historyItem =
+                    document.createElement("div");
+
+                historyItem.className =
+                    "history-item";
+
+
+                const successClass =
+                    item.success
+                        ? "history-success"
+                        : "history-failed";
+
+
+                const successText =
+                    item.success
+                        ? "✓ Success"
+                        : "✕ Failed";
+
+
+                historyItem.innerHTML = `
+
+                    <div class="history-item-header">
+
+                        <div class="history-question">
+                            ${escapeHTML(item.user_question)}
+                        </div>
+
+                        <span class="${successClass}">
+                            ${successText}
+                        </span>
+
+                    </div>
+
+
+                    <div class="history-sql">
+                        ${escapeHTML(item.generated_sql)}
+                    </div>
+
+
+                    <div class="history-details">
+
+                        <span>
+                            ▰ SQLite
+                        </span>
+
+                        <span>
+                            ${item.success ? "✓ Query Executed" : "✕ Query Failed"}
+                        </span>
+
+                        <span>
+                            ${escapeHTML(item.created_at)}
+                        </span>
+
+                    </div>
+
+                `;
+
+
+                historyList.appendChild(historyItem);
+
+            });
+
+        }
+
+
+
+        // =====================================================
+        // SEARCH HISTORY
+        // =====================================================
+
+        searchInput.addEventListener(
+            "input",
+            function () {
+
+                const searchText =
+                    searchInput.value.toLowerCase();
+
+
+                const historyItems =
+                    document.querySelectorAll(
+                        ".history-item"
+                    );
+
+
+                let visibleCount = 0;
+
+
+                historyItems.forEach(
+                    function (item) {
+
+                        const text =
+                            item.textContent.toLowerCase();
+
+
+                        if (
+                            text.includes(searchText)
+                        ) {
+
+                            item.style.display =
+                                "block";
+
+                            visibleCount++;
+
+                        } else {
+
+                            item.style.display =
+                                "none";
+
+                        }
+
+                    }
+                );
+
+
+                if (visibleCount === 0 && searchText !== "") {
+
+                    historyEmpty.style.display =
+                        "flex";
+
+                } else if (historyItems.length > 0) {
+
+                    historyEmpty.style.display =
+                        "none";
+
+                }
+
+            }
+        );
+
+
+
+        // =====================================================
+        // CLEAR HISTORY DISPLAY
+        // =====================================================
+
+        clearHistoryBtn.addEventListener(
+            "click",
+            function () {
+
+                historyList.innerHTML = "";
+
+                historyEmpty.style.display =
+                    "flex";
+
+            }
+        );
+
+
+
+        // =====================================================
+        // SAFELY DISPLAY DATABASE TEXT
+        // =====================================================
+
+        function escapeHTML(value) {
+
+            if (value === null || value === undefined) {
+
+                return "";
+
+            }
+
+
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+        }
+
+
+
+        // =====================================================
+        // LOAD HISTORY WHEN PAGE OPENS
+        // =====================================================
+
+        loadHistory();
+
+    </script>
+
+</body>
+
+</html>

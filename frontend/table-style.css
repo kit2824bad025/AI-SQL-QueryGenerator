@@ -1,0 +1,1025 @@
+/* =====================================================
+   AI SQL GENERATOR
+   ADD TABLE PAGE - PROFESSIONAL DESIGN
+   Separate CSS file
+   ===================================================== */
+
+
+/* =====================================================
+   1. ROOT VARIABLES
+   ===================================================== */
+
+:root {
+
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+
+    --success: #16a34a;
+    --success-hover: #15803d;
+
+    --danger: #dc2626;
+    --danger-hover: #b91c1c;
+
+    --background: #f1f5f9;
+    --card: #ffffff;
+
+    --heading: #0f172a;
+    --text: #334155;
+    --muted: #64748b;
+
+    --border: #e2e8f0;
+
+    --shadow:
+        0 5px 20px rgba(15, 23, 42, 0.07);
+
+}
+
+
+/* =====================================================
+   2. RESET
+   ===================================================== */
+
+* {
+
+    box-sizing: border-box;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+
+body {
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eff6ff,
+            #f8fafc,
+            #eef2ff
+        );
+
+    color: var(--text);
+
+    min-height: 100vh;
+
+    line-height: 1.6;
+
+}
+
+
+/* =====================================================
+   3. MAIN CONTAINER
+   ===================================================== */
+
+.container {
+
+    width: min(1200px, 94%);
+
+    margin: 0 auto;
+
+    padding: 35px 0 60px;
+
+}
+
+
+/* =====================================================
+   4. PAGE HEADER
+   ===================================================== */
+
+.container > h1 {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color: var(--heading);
+
+    font-size: clamp(28px, 4vw, 40px);
+
+    font-weight: 800;
+
+    letter-spacing: -0.8px;
+
+    margin-bottom: 6px;
+
+}
+
+
+.container > p {
+
+    color: var(--muted);
+
+    font-size: 15px;
+
+    margin-bottom: 30px;
+
+}
+
+
+/* =====================================================
+   5. FORM CARD
+   ===================================================== */
+
+.form-section {
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    padding: 28px;
+
+    margin-bottom: 24px;
+
+    box-shadow: var(--shadow);
+
+}
+
+
+/* =====================================================
+   6. SECTION HEADINGS
+   ===================================================== */
+
+.form-section h2 {
+
+    color: var(--heading);
+
+    font-size: 22px;
+
+    font-weight: 750;
+
+    margin-bottom: 18px;
+
+}
+
+
+.form-section > p {
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    margin-bottom: 18px;
+
+}
+
+
+/* =====================================================
+   7. LABELS
+   ===================================================== */
+
+label {
+
+    display: block;
+
+    color: var(--text);
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+
+}
+
+
+/* =====================================================
+   8. INPUTS AND SELECTS
+   ===================================================== */
+
+input,
+select,
+textarea {
+
+    width: 100%;
+
+    min-height: 44px;
+
+    padding: 11px 13px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #1e293b;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+
+input::placeholder {
+
+    color: #94a3b8;
+
+}
+
+
+input:focus,
+select:focus,
+textarea:focus {
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.12);
+
+}
+
+
+/* =====================================================
+   9. COLUMN ROW
+   ===================================================== */
+
+#columnsContainer {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.column-row {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        150px
+        auto;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 15px;
+
+    background: #f8fafc;
+
+    border: 1px solid #dbe3ef;
+
+    border-radius: 12px;
+
+}
+
+
+.column-row input,
+.column-row select {
+
+    min-width: 0;
+
+}
+
+
+/* =====================================================
+   10. DATA ROW
+   ===================================================== */
+
+#rowsContainer {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin-top: 18px;
+
+}
+
+
+.data-row {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(150px, 1fr)
+        )
+        auto;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 15px;
+
+    background: #f8fafc;
+
+    border: 1px solid #dbe3ef;
+
+    border-radius: 12px;
+
+}
+
+
+/* =====================================================
+   11. GENERAL BUTTONS
+   ===================================================== */
+
+button {
+
+    border: none;
+
+    border-radius: 9px;
+
+    padding: 11px 18px;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+
+button:hover {
+
+    transform: translateY(-1px);
+
+}
+
+
+button:active {
+
+    transform: translateY(0);
+
+}
+
+
+button:disabled {
+
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+}
+
+
+/* =====================================================
+   12. ADD BUTTONS
+   ===================================================== */
+
+#addColumnButton,
+#addRowButton {
+
+    background: var(--primary);
+
+    color: white;
+
+}
+
+
+#addColumnButton:hover,
+#addRowButton:hover {
+
+    background: var(--primary-hover);
+
+    box-shadow:
+        0 5px 12px rgba(37, 99, 235, 0.18);
+
+}
+
+
+/* =====================================================
+   13. REMOVE BUTTONS
+   ===================================================== */
+
+.remove-column-button,
+.remove-row-button {
+
+    background: #fee2e2;
+
+    color: #b91c1c;
+
+    border: 1px solid #fecaca;
+
+    white-space: nowrap;
+
+}
+
+
+.remove-column-button:hover,
+.remove-row-button:hover {
+
+    background: var(--danger);
+
+    color: white;
+
+}
+
+
+/* =====================================================
+   14. ACTION SECTION
+   ===================================================== */
+
+.action-section {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+}
+
+
+#createTableButton {
+
+    background: var(--success);
+
+    color: white;
+
+    padding: 13px 24px;
+
+}
+
+
+#createTableButton:hover {
+
+    background: var(--success-hover);
+
+    box-shadow:
+        0 5px 12px rgba(22, 163, 74, 0.20);
+
+}
+
+
+#clearButton {
+
+    background: #e2e8f0;
+
+    color: #334155;
+
+    padding: 13px 24px;
+
+}
+
+
+#clearButton:hover {
+
+    background: #cbd5e1;
+
+}
+
+
+/* =====================================================
+   15. RESULT MESSAGE
+   ===================================================== */
+
+#resultMessage {
+
+    min-height: 25px;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    border: 1px solid #dbe3ef;
+
+    background: #f8fafc;
+
+    color: var(--text);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+#resultMessage.success {
+
+    background: #f0fdf4;
+
+    color: #15803d;
+
+    border-color: #bbf7d0;
+
+}
+
+
+#resultMessage.error {
+
+    background: #fef2f2;
+
+    color: #b91c1c;
+
+    border-color: #fecaca;
+
+}
+
+
+/* =====================================================
+   16. CREATED TABLES
+   ===================================================== */
+
+#tablesContainer {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 24px;
+
+}
+
+
+#tablesContainer > p {
+
+    color: var(--muted);
+
+}
+
+
+/* Individual table card */
+
+.created-table {
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+
+    border-radius: 15px;
+
+    padding: 20px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 3px 12px rgba(15, 23, 42, 0.05);
+
+}
+
+
+/* Table heading */
+
+.created-table h3 {
+
+    color: var(--heading) !important;
+
+    font-size: 20px;
+
+    font-weight: 750;
+
+    margin-bottom: 16px;
+
+    padding-bottom: 14px;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+
+/* =====================================================
+   17. TABLE ACTION BUTTONS
+   ===================================================== */
+
+.table-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 18px;
+
+    flex-wrap: wrap;
+
+}
+
+
+.rename-table-button {
+
+    background: #dbeafe;
+
+    color: #1d4ed8;
+
+    border: 1px solid #bfdbfe;
+
+}
+
+
+.rename-table-button:hover {
+
+    background: var(--primary);
+
+    color: white;
+
+}
+
+
+.drop-table-button {
+
+    background: #fee2e2;
+
+    color: #b91c1c;
+
+    border: 1px solid #fecaca;
+
+}
+
+
+.drop-table-button:hover {
+
+    background: var(--danger);
+
+    color: white;
+
+}
+
+
+/* =====================================================
+   18. PREVIEW TABLE
+   ===================================================== */
+
+.preview-table {
+
+    width: 100%;
+
+    border-collapse: separate;
+
+    border-spacing: 0;
+
+    border: 1px solid #dbe3ef;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    color: #334155;
+
+    font-size: 14px;
+
+}
+
+
+/* Table header */
+
+.preview-table thead th {
+
+    background: #eff6ff !important;
+
+    color: #1e3a8a !important;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    text-align: left;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.3px;
+
+    padding: 14px;
+
+    border-bottom: 1px solid #bfdbfe;
+
+    white-space: nowrap;
+
+}
+
+
+/* Table data */
+
+.preview-table tbody td {
+
+    background: #ffffff !important;
+
+    color: #334155 !important;
+
+    padding: 14px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    text-align: left;
+
+}
+
+
+/* Remove bottom border from last row */
+
+.preview-table tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+
+/* Table hover */
+
+.preview-table tbody tr:hover td {
+
+    background: #f8fafc !important;
+
+}
+
+
+/* Horizontal scrolling */
+
+.created-table {
+
+    overflow-x: auto;
+
+}
+
+
+.preview-table {
+
+    min-width: 500px;
+
+}
+
+
+/* =====================================================
+   19. BACK LINK
+   ===================================================== */
+
+.container > a {
+
+    display: inline-flex;
+
+    margin: 0 0 30px;
+
+    color: var(--primary);
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+}
+
+
+.container > a:hover {
+
+    color: var(--primary-hover);
+
+    text-decoration: underline;
+
+}
+
+
+/* =====================================================
+   20. RESPONSIVE DESIGN
+   ===================================================== */
+
+@media (max-width: 768px) {
+
+    .container {
+
+        width: 92%;
+
+        padding-top: 24px;
+
+    }
+
+
+    .form-section {
+
+        padding: 20px;
+
+        border-radius: 14px;
+
+    }
+
+
+    .column-row {
+
+        grid-template-columns: 1fr 130px;
+
+    }
+
+
+    .column-row
+    .remove-column-button {
+
+        grid-column: 1 / -1;
+
+        justify-self: start;
+
+    }
+
+
+    .data-row {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .action-section {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+
+    #createTableButton,
+    #clearButton {
+
+        width: 100%;
+
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .container {
+
+        width: 94%;
+
+        padding-top: 18px;
+
+    }
+
+
+    .container > h1 {
+
+        font-size: 27px;
+
+    }
+
+
+    .form-section {
+
+        padding: 16px;
+
+    }
+
+
+    .column-row {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .column-row
+    .remove-column-button {
+
+        width: 100%;
+
+    }
+
+
+    .created-table {
+
+        padding: 14px;
+
+    }
+
+
+    .table-actions {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+
+    .table-actions button {
+
+        width: 100%;
+
+    }
+
+}
+
+
+/* =====================================================
+   21. SCROLLBAR
+   ===================================================== */
+
+::-webkit-scrollbar {
+
+    width: 8px;
+
+    height: 8px;
+
+}
+
+
+::-webkit-scrollbar-track {
+
+    background: #e2e8f0;
+
+}
+
+
+::-webkit-scrollbar-thumb {
+
+    background: #94a3b8;
+
+    border-radius: 20px;
+
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+
+    background: #64748b;
+
+}
+/* Top Navigation */
+
+.top-navigation {
+    width: 100%;
+    padding: 18px 35px;
+    box-sizing: border-box;
+    background: #111827;
+    border-bottom: 1px solid #374151;
+}
+
+.back-to-query {
+    display: inline-block;
+    color: #d1d5db;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.back-to-query:hover {
+    color: #60a5fa;
+}
+.back-to-query {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 11px 20px;
+
+    background: #2563eb;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.3s ease,
+                transform 0.2s ease;
+}
+
+.back-to-query:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.back-to-query:active {
+    transform: translateY(0);
+}
